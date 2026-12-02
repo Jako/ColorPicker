@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "37f34c0ec6ea49604d95b08d43d2ce51",
+    "content-hash": "8eb28a22b334cc1e1044e6fc6da3e347",
     "packages": [
         {
             "name": "ozdemirburak/iris",
@@ -76,7 +76,7 @@
     },
     "platform-dev": {},
     "platform-overrides": {
-        "php": "7.3.0"
+        "php": "7.3"
     },
     "plugin-api-version": "2.9.0"
 }

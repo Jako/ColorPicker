@@ -2,6 +2,7 @@
 
 use OzdemirBurak\Iris\Color\Factory;
 use OzdemirBurak\Iris\Exceptions\AmbiguousColorString;
+use OzdemirBurak\Iris\Exceptions\InvalidColorException;
 
 /**
  * ColorPicker Output Render
@@ -31,35 +32,29 @@ class ColorPickerOutputRender extends modTemplateVarOutputRender
         $outputStrip = isset($params['color_strip']) && ($params['color_strip'] == 'true' || $params['color_strip'] == true);
 
         $output = $value;
+        $parsed = false;
         if ($value) {
-            if ($inputFormat === 'mixed') {
-                try {
+            try {
+                if ($inputFormat === 'mixed') {
                     $color = Factory::init($value);
-                } catch (AmbiguousColorString $e) {
-                    $this->modx->log(xPDO::LOG_LEVEL_ERROR, 'Ambiguous Color Format: ' . $value, $e->getMessage());
-                    $color = false;
-                }
-            } else {
-                $inputClass = 'OzdemirBurak\Iris\Color\\' . ucfirst($inputFormat) . ($inputAlpha ? 'a' : '');
-                try {
+                } else {
+                    $inputClass = 'OzdemirBurak\\Iris\\Color\\' . ucfirst($inputFormat) . ($inputAlpha ? 'a' : '');
                     $color = new $inputClass($value);
-                } catch (AmbiguousColorString $e) {
-                    $this->modx->log(xPDO::LOG_LEVEL_ERROR, 'Ambiguous Color Format: ' . $value, $e->getMessage());
-                    $color = false;
                 }
-            }
 
-            if ($color) {
                 $outputMethod = 'to' . ucfirst($outputFormat) . ($outputAlpha ? 'a' : '');
                 if ($outputType !== 'json') {
                     $output = (string)$color->$outputMethod();
                 } else {
-                    $output = $color->$outputMethod();
-                    $output = json_encode($output->values());
+                    $output = json_encode($color->$outputMethod()->values());
                 }
+                $parsed = true;
+            } catch (AmbiguousColorString | InvalidColorException $e) {
+                $this->modx->log(\xPDO::LOG_LEVEL_ERROR, get_class($e) . ' for the color "' . $value . '": ' . $e->getMessage(), '', 'ColorPicker');
+                $output = $value;
             }
         }
-        return ($outputFormat === 'hex' && $outputType === 'css' && $outputStrip) ? substr($output, 1) : $output;
+        return ($parsed && $outputFormat === 'hex' && $outputType === 'css' && $outputStrip) ? substr($output, 1) : $output;
     }
 }
 

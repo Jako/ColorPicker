@@ -6,4 +6,4 @@
  * @subpackage lexicon
  */
 $_lang['setting_colorpicker.debug'] = 'Debug';
-$_lang['setting_colorpicker.debug_desc'] = 'Debug-Informationen im MODX Fehlerprotokoll ausgeben.';
+$_lang['setting_colorpicker.debug_desc'] = 'Die nicht minimierten Quell-Skripte und -Stile statt der minimierten laden (nur in einer Entwicklungsinstallation möglich).';

@@ -41,7 +41,7 @@ class ColorPicker
      * The version
      * @var string $version
      */
-    public $version = '2.0.6';
+    public $version = '2.1.0';
 
     /**
      * The class options
@@ -134,14 +134,29 @@ class ColorPicker
 
         if ($this->getOption('debug') && $assetsUrl != MODX_ASSETS_URL . 'components/colorpicker/') {
             $this->modx->controller->addJavascript($jsSourceUrl . 'colorpicker.js?v=v' . $this->version);
-            $this->modx->controller->addJavascript($jsSourceUrl . 'colorpickerfield.js?v=v' . $this->version);
-            $this->modx->controller->addJavascript($jsSourceUrl . 'Ext.ux.ColorPicker.js?v=v' . $this->version);
             $this->modx->controller->addJavascript($nodeUrl . '@melloware/coloris/dist/umd/coloris.js?v=v' . $this->version);
             $this->modx->controller->addCss($cssSourceUrl . 'colorpicker.css?v=v' . $this->version);
         } else {
             $this->modx->controller->addJavascript($jsUrl . 'colorpicker.min.js?v=v' . $this->version);
             $this->modx->controller->addCss($cssUrl . 'colorpicker.min.css?v=v' . $this->version);
         }
-        $this->modx->controller->addHtml('<script type="text/javascript">ColorPicker.config = ' . json_encode($this->options, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES) . ';</script>');
+        $this->modx->controller->addHtml('<script type="text/javascript">ColorPicker.config = ' . json_encode($this->getManagerOptions(), JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES) . ';</script>');
+    }
+
+    /**
+     * Get the options used by the manager scripts, so that no server paths are output in the manager
+     *
+     * @param array|null $options Options to filter instead of the class options
+     * @return array
+     */
+    public function getManagerOptions(?array $options = null): array
+    {
+        return array_intersect_key($options ?? $this->options, array_flip([
+            'assetsUrl',
+            'connectorUrl',
+            'debug',
+            'modxversion',
+            'version',
+        ]));
     }
 }

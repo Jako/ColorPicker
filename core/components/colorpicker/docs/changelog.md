@@ -5,6 +5,27 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.1.0] - 2026-12-02
+
+### Added
+
+- Input fields for the color channels (hex, rgb or hsl values) in the color picker
+
+### Changed
+
+- Don't expose server paths in the manager page options
+- Use the standard width of the template variable inputs for the ColorPicker input
+- Update Coloris to 0.26.0
+
+### Fixed
+
+- Don't log the suppressed open_basedir warnings of Composer during the installation
+- Don't throw an exception in the output render for a stored color that doesn't match the input format
+- Fix the "#" strip of the output and the log call for invalid colors in the output render
+- Fix undefined array key warnings in the input render, if the input options are not saved yet
+- Escape the template variable value and the format in the input render template
+- Fix the legacy file cleanup paths during the installation and the logo images in the input options
+
 ## [2.0.6] - 2026-03-28
 
 ### Changed

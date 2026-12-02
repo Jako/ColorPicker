@@ -40,10 +40,10 @@ class ColorPickerInputRender extends modTemplateVarInputRender
     {
         // set params
         $params['format'] = $params['format'] ?? 'hex';
-        $params['allowBlank'] = $params['allowBlank'] ? 'true' : 'false';
-        $params['alpha'] = $params['alpha'] ? 'true' : 'false';
-        $params['swatchesOnly'] = $params['swatchesOnly'] ? 'true' : 'false';
-        $params['swatches'] = json_decode($params['swatches']) ? $params['swatches'] : '[]';
+        $params['allowBlank'] = !empty($params['allowBlank']) ? 'true' : 'false';
+        $params['alpha'] = !empty($params['alpha']) ? 'true' : 'false';
+        $params['swatchesOnly'] = !empty($params['swatchesOnly']) ? 'true' : 'false';
+        $params['swatches'] = !empty($params['swatches']) && json_decode($params['swatches']) ? $params['swatches'] : '[]';
         $this->setPlaceholder('params', $params);
     }
 }

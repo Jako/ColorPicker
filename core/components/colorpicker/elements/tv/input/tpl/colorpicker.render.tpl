@@ -1,4 +1,4 @@
-<input id="tv{$tv->id}" type="text" value="{$tv->value}" name="tv{$tv->id}" onblur="MODx.fireResourceFormChange();"/>
+<input id="tv{$tv->id}" type="text" class="textfield" value="{$tv->value|escape:'html'}" name="tv{$tv->id}" onblur="MODx.fireResourceFormChange();"/>
 <script type="text/javascript">
     // <![CDATA[{literal}
     Ext.onReady(function () {
@@ -6,9 +6,8 @@
             xtype: 'textfield',
             applyTo: 'tv{$tv->id}',
             name: 'tv{$tv->id}',
-            value: '{$tv->value}',
+            value: '{$tv->value|escape:'javascript'}',
             cls: 'coloris tv{$tv->id}',
-            width: '150',
             allowBlank: {$params.allowBlank},{literal}
             listeners: {
                 change: {
@@ -25,9 +24,10 @@
                         formatToggle: false,
                         focusInput: true{literal}
                     });
+                    ColorPicker.coloris.initChannels();
                     document.getElementById('{/literal}tv{$tv->id}{literal}').addEventListener('click', e => {
                         Coloris({{/literal}
-                            format: '{$params.format}',
+                            format: '{$params.format|escape:'javascript'}',
                             alpha: {$params.alpha},
                             swatchesOnly: {$params.swatchesOnly},
                             swatches: {$params.swatches},{literal}

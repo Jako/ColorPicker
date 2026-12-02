@@ -13,11 +13,11 @@
 }
 
 .treehillstudio_window a {
-  color: rgb(178.3157894737, 191.4868421053, 39.5131578947);
+  color: rgb(69.9277605779%, 75.092879257%, 15.4953560372%);
   text-decoration: none;
 }
 .treehillstudio_window a:hover {
-  color: rgb(119.2631578947, 128.0723684211, 26.4276315789);
+  color: rgb(46.7698658411%, 50.2244582043%, 10.3637770898%);
 }
 
 .clr-picker {
@@ -433,7 +433,6 @@ input.clr-color:focus {
   display: none;
 }
 
-/** Dark theme **/
 .clr-dark {
   background-color: #444;
 }
@@ -467,7 +466,6 @@ input.clr-color:focus {
   background-image: repeating-linear-gradient(45deg, #666 25%, transparent 25%, transparent 75%, #888 75%, #888), repeating-linear-gradient(45deg, #888 25%, #444 25%, #444 75%, #888 75%, #888);
 }
 
-/** Polaroid theme **/
 .clr-picker.clr-polaroid {
   border-radius: 6px;
   box-shadow: 0 0 5px rgba(0, 0, 0, 0.1), 0 5px 30px rgba(0, 0, 0, 0.2);
@@ -561,7 +559,6 @@ input.clr-color:focus {
   margin: 10px 0 15px 10px;
 }
 
-/** Large theme **/
 .clr-picker.clr-large {
   width: 275px;
 }
@@ -575,7 +572,6 @@ input.clr-color:focus {
   height: 22px;
 }
 
-/** Pill (horizontal) theme **/
 .clr-picker.clr-pill {
   width: 380px;
   padding-left: 180px;
@@ -596,7 +592,10 @@ input.clr-color:focus {
   margin-top: 20px;
 }
 
-/** Coloris MODX theme **/
+.modx-tv .clr-field {
+  display: block;
+}
+
 .clr-field button {
   width: 22px;
   height: 22px;
@@ -690,6 +689,49 @@ input.clr-color:focus {
 .clr-modx2 .clr-hue, .clr-modx2 .clr-alpha, .clr-modx3 .clr-hue, .clr-modx3 .clr-alpha {
   margin: 5px 15px;
   width: calc(100% - 30px);
+}
+
+.clr-channels {
+  display: flex;
+  order: 1;
+  gap: 8px;
+  width: calc(100% - 30px);
+  margin: 0 15px 15px;
+}
+
+.clr-channels label {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  gap: 4px;
+  color: #666666;
+  font-size: 12px;
+}
+
+.clr-channels input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: auto;
+  margin: 0;
+  padding: 4px 5px;
+  font-size: 12px;
+  line-height: normal;
+  border: 1px solid #cccccc;
+  border-radius: 3px;
+  background: #ffffff;
+  color: #000000;
+  text-align: center;
+}
+
+.clr-channels input:focus {
+  border-color: #bbbbbb;
+  outline: none;
+}
+
+.clr-picker[data-minimal=true] .clr-channels {
+  display: none;
 }
 
 .clr-modx3 .clr-clear {

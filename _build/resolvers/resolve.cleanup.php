@@ -116,14 +116,14 @@ if ($object->xpdo) {
                     'templates/default/element/tv/renders/properties/colorpicker.tpl',
                 ]
             ];
-            cleanupFolders($modx, $corePath, $assetsPath, $managerPath, $cleanup, 'ColorPicker', '1.0.3');
+            cleanupFolders($modx, $corePath, $managerPath, $assetsPath, $cleanup, 'ColorPicker', '1.0.3');
 
             $cleanup = [
                 'assets' => [
                     'components/colorpicker/images',
                 ]
             ];
-            cleanupFolders($modx, $corePath, $assetsPath, $managerPath, $cleanup, 'ColorPicker', '2.0.0');
+            cleanupFolders($modx, $corePath, $managerPath, $assetsPath, $cleanup, 'ColorPicker', '2.0.0');
             cleanupPluginEvents($modx, 'ColorPicker', ['OnDocFormRender']);
 
             $success = true;

@@ -1,5 +1,9 @@
 /** Coloris MODX theme **/
 
+.modx-tv .clr-field {
+  display: block;
+}
+
 .clr-field button, {
   width: 22px;
   height: 22px;
@@ -83,4 +87,47 @@
     margin: 5px 15px;
     width: calc(100% - 30px);
   }
+}
+
+/** Color channel inputs **/
+
+.clr-channels {
+  display: flex;
+  order: 1;
+  gap: 8px;
+  width: calc(100% - 30px);
+  margin: 0 15px 15px;
+  label {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    min-width: 0;
+    gap: 4px;
+    color: #666666;
+    font-size: 12px;
+  }
+  input {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    height: auto;
+    margin: 0;
+    padding: 4px 5px;
+    font-size: 12px;
+    line-height: normal;
+    border: 1px solid #cccccc;
+    border-radius: 3px;
+    background: #ffffff;
+    color: #000000;
+    text-align: center;
+    &:focus {
+      border-color: #bbbbbb;
+      outline: none;
+    }
+  }
+}
+
+/* Coloris hides the color inputs itself, if only the swatches are shown */
+.clr-picker[data-minimal="true"] .clr-channels {
+  display: none;
 }

@@ -12,9 +12,11 @@ Color selection template variable for MODX.
 With this MODX Revolution custom template variable a color select input
 can be used to select a color in a MODX resource.
 
+![ColorPicker template variable](img/colorpicker-tv.png)
+
 ### License
 
-The project is licensed under the [GPLv2 license](https://github.com/Jako/ColorPicker/LICENSE.md).
+The project is licensed under the [GPLv2 license](https://github.com/Jako/ColorPicker/blob/master/LICENSE.md).
 
 ### Translations [![Default Lexicon](https://hosted.weblate.org/widget/modx-extras/colorpicker/standard/svg-badge.svg)](https://hosted.weblate.org/projects/modx-extras/colorpicker/)
 

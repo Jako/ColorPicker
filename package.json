@@ -4,7 +4,7 @@
   "description": "ColorPicker Template Variable",
   "author": "Thomas Jakobi <office@treehillstudio.com>",
   "private": true,
-  "version": "2.0.6",
+  "version": "2.1.0",
   "phpversion": "7.3",
   "modxversion": "2.6",
   "startYear": "2017",
@@ -16,14 +16,14 @@
     "build:images": "node build.js images"
   },
   "devDependencies": {
-    "autoprefixer": "^10.6.1",
-    "cssnano": "^9.3.2",
-    "postcss": "^8.5.29",
-    "sass": "^1.105.1",
-    "terser": "^5.51.2"
+    "autoprefixer": "^10.7.1",
+    "cssnano": "^9.9.0",
+    "postcss": "^8.5.34",
+    "sass": "^1.108.2",
+    "terser": "^5.51.4"
   },
   "dependencies": {
-    "@melloware/coloris": "^0.25.0"
+    "@melloware/coloris": "^0.26.0"
   },
   "browserslist": [
     "> 1%",
